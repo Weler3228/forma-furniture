@@ -1,0 +1,11 @@
+node_modules/
+dist/
+bin/
+obj/
+.vs/
+.vscode/
+.env
+.env.*
+!.env.example
+*.user
+AGENTS.md

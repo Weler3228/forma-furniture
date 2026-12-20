@@ -1,0 +1,17 @@
+﻿export const content = {
+  brand: 'FORMA',
+  collection: 'Kolekcja',
+  title: 'Meble do małych mieszkań',
+  intro: 'Podaj szerokość wnęki i zobacz, co się zmieści.',
+  roomAlt: 'Niska komoda z ryflowanymi frontami, czarna lampa i wazon w świetle z okna.',
+  label: 'Maksymalna szerokość (cm)',
+  placeholder: 'np. 100',
+  submit: 'Pokaż meble',
+  clear: 'Wyczyść',
+  error: 'Wpisz szerokość większą od zera, np. 100 lub 99,5.',
+  results: 'Wyniki:',
+  limit: 'Szerokość do',
+  dimensions: 'Szerokość × głębokość × wysokość',
+  empty: 'Brak mebli o takiej szerokości lub węższych. Zwiększ limit lub wyczyść filtr.',
+  note: 'FORMA to projekt demonstracyjny. Oferta i ceny są przykładowe.',
+}

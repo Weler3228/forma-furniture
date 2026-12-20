@@ -1,19 +1,21 @@
 ﻿import { Link } from 'react-router-dom'
 import { useShop } from './useShop'
+import { summarizeCart } from './order'
 import { Quantity, RemoveButton } from './ShopControls'
-import { products } from './data/products'
-import { dimensions, price, formatMoney } from './catalog'
+import { dimensions, price, formatMoney, findProduct } from './catalog'
 import { content } from './content'
 import ProductList from './ProductList'
+import PageMeta from './PageMeta'
 import Icon from './Icon'
 
 function ContinueShopping() {
   return <Link className="action" to="/katalog"><Icon name="back" />{content.continue}</Link>
 }
 
-function EmptyList({ title, hint }) {
+export function EmptyList({ title, hint }) {
   return (
     <section className="shop-page empty-list">
+      <PageMeta title={title} description={hint} />
       <h1>{title}</h1>
       <p>{hint}</p>
       <ContinueShopping />
@@ -23,11 +25,12 @@ function EmptyList({ title, hint }) {
 
 export function FavoritesPage() {
   const { favorites } = useShop()
-  const saved = favorites.map(id => products.find(product => product.id === id))
+  const saved = favorites.map(findProduct)
   if (!saved.length) return <EmptyList title={content.favorites} hint={content.emptyFavorites} />
 
   return (
     <section className="shop-page">
+      <PageMeta title={content.favorites} description={content.favoriteHint} />
       <h1>{content.favorites}</h1>
       <ProductList products={saved} inFavorites />
     </section>
@@ -38,20 +41,17 @@ export function CartPage() {
   const { cart, changeQuantity } = useShop()
   if (!cart.length) return <EmptyList title={content.cart} hint={content.emptyCart} />
 
-  const lines = cart.map(row => {
-    const product = products.find(item => item.id === row.id)
-    return { row, product, subtotal: product.priceGrosz * row.quantity }
-  })
-  const total = lines.reduce((sum, line) => sum + line.subtotal, 0)
+  const { lines, total } = summarizeCart(cart)
 
   return (
     <section className="shop-page">
+      <PageMeta title={content.cart} description={content.cartHint} />
       <h1>{content.cart}</h1>
       <ul className="cart">
-        {lines.map(({ row, product, subtotal }) => (
+        {lines.map(({ row, product, subtotal }, index) => (
           <li key={row.id + ':' + row.finish}>
             <Link to={'/produkt/' + row.id} state={{ fromList: true, finish: row.finish }}>
-              <img src={product.image} alt={product.alt} />
+              <img src={product.image} alt={product.alt} loading={index < 2 ? 'eager' : 'lazy'} />
               <div>
                 <h2>{product.name}</h2>
                 <p>{content.finish} · {row.finish}</p>
@@ -67,8 +67,11 @@ export function CartPage() {
         ))}
       </ul>
       <div className="cart-summary">
-        <p aria-live="polite">{content.total} <b>{formatMoney(total)}</b></p>
-        <ContinueShopping />
+        <div>
+          <p aria-live="polite">{content.total} <b>{formatMoney(total)}</b></p>
+          <Link className="action" to="/checkout">{content.checkoutLink}<Icon /></Link>
+        </div>
+        <Link className="clear" to="/katalog"><Icon name="back" />{content.continue}</Link>
       </div>
     </section>
   )

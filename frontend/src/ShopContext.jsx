@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ShopContext } from './useShop'
-import { products } from './data/products'
+import { findProduct } from './catalog'
 import { content } from './content'
 
 
@@ -26,14 +26,14 @@ function loadShop() {
     const saved = JSON.parse(localStorage.getItem(storageKey))
     if (Array.isArray(saved?.favorites)) {
       for (const id of saved.favorites) {
-        if (products.some(product => product.id === id) && !favorites.includes(id)) {
+        if (findProduct(id) && !favorites.includes(id)) {
           favorites.push(id)
         }
       }
     }
     if (Array.isArray(saved?.cart)) {
       for (const row of saved.cart) {
-        const product = products.find(item => item.id === row?.id)
+        const product = findProduct(row?.id)
         if (!product || !product.finishes.includes(row.finish)) continue
         const { id, finish, quantity } = row
         if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000000) continue
@@ -97,8 +97,12 @@ export default function ShopProvider({ children }) {
     })
   }
 
+  function clearCart() {
+    setShop(current => ({ ...current, cart: [] }))
+  }
+
   return (
-    <ShopContext.Provider value={{ ...shop, toggleFavorite, addToCart, changeQuantity }}>
+    <ShopContext.Provider value={{ ...shop, toggleFavorite, addToCart, changeQuantity, clearCart }}>
       {storageError && <p className="demo" role="alert">{content.storageError}</p>}
       {children}
       <div role="status" aria-atomic="true" className="notice">
@@ -107,4 +111,3 @@ export default function ShopProvider({ children }) {
     </ShopContext.Provider>
   )
 }
-

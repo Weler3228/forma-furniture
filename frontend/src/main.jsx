@@ -7,6 +7,7 @@ import Catalog from './CatalogPage'
 import ProductPage from './ProductPage'
 import ShopProvider from './ShopContext'
 import { CartPage, FavoritesPage } from './ShopPages'
+import { Checkout, Confirmation } from './Checkout'
 
 const router = createBrowserRouter([{
   path: '/',
@@ -18,6 +19,8 @@ const router = createBrowserRouter([{
     { path: 'produkt/:slug', element: <ProductPage /> },
     { path: 'koszyk', element: <CartPage /> },
     { path: 'ulubione', element: <FavoritesPage /> },
+    { path: 'checkout', element: <Checkout /> },
+    { path: 'zamowienie/potwierdzenie', element: <Confirmation /> },
     { path: '*', element: <NotFound /> },
   ],
 }])

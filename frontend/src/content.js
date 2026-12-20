@@ -1,6 +1,38 @@
 ﻿export const content = {
   brand: 'FORMA',
+  missingHint: 'Sprawdź adres lub wróć do kolekcji. Możesz też wyszukać mebel po nazwie.',
+  skip: 'Przejdź do treści',
+  offerNote: 'Materiały i wymiary są przykładowe. Zdjęcie przedstawia jeden wariant.',
+  about: 'O FORMA',
+  aboutText: 'FORMA to projekt do portfolio. Pokazuje, jak wyszukać meble według szerokości, porównać warianty i przejść przez próbne zamówienie.',
+  returns: 'Zwroty',
+  returnsText: 'Zamówienia testowe nie prowadzą do zakupu ani wysyłki. Nie trzeba ich anulować ani zgłaszać zwrotu.',
+  contact: 'Kontakt',
+  contactText: 'To wersja demonstracyjna bez obsługi klienta. Sklep nie przyjmuje wiadomości ani prawdziwych zamówień.',
+  portfolio: 'Sklep demonstracyjny · Projekt do portfolio',
+  checkoutLink: 'Przejdź do zamówienia',
+  checkout: 'Zamówienie',
+  test: 'Tryb demonstracyjny',
+  warning: 'Użyj fikcyjnych danych. Formularz działa tylko w tej karcie. Nie zapisujemy ani nie wysyłamy danych osobowych. Nie pobierzemy płatności.',
+  buyer: 'Dane kontaktowe',
+  address: 'Adres dostawy',
+  required: 'Wypełnij wszystkie widoczne pola.',
+  shipping: 'Dostawa',
+  rates: 'Przykładowe stawki za całe zamówienie.',
+  payment: 'Płatność testowa',
+  summary: 'Podsumowanie',
+  goods: 'Wartość mebli',
+  edit: 'Edytuj koszyk',
+  submitOrder: 'Potwierdź zamówienie testowe',
+  confirmed: 'Zamówienie testowe gotowe',
+  confirmation: 'To koniec symulacji. Zamówienie nie trafiło do sprzedawcy. Nie będzie płatności ani dostawy.',
+  orderNo: 'Numer testowy',
+  noOrder: 'Brak zamówienia testowego',
+  noOrderHint: 'Aby zobaczyć podsumowanie, dodaj meble do koszyka i wypełnij formularz testowy.',
+  returnCatalog: 'Wróć do katalogu',
   cart: 'Koszyk',
+  cartHint: 'Sprawdź liczbę sztuk, wykończenie i wartość mebli przed zamówieniem testowym.',
+  favoriteHint: 'Porównaj zapisane meble i wybierz wykończenie przed przeniesieniem do koszyka.',
   favorites: 'Ulubione',
   favorite: 'Dodaj do ulubionych',
   unfavorite: 'Usuń z ulubionych',
@@ -49,5 +81,29 @@
   ascending: 'Cena rosnąco',
   descending: 'Cena malejąco',
   resultsFor: 'Szukasz',
-  note: 'FORMA to projekt demonstracyjny. Oferta i ceny są przykładowe.',
+  note: 'Oferta, ceny i warunki dostawy są przykładowe.',
 }
+
+export const deliveryOptions = [
+  { id: 'courier', label: 'Dostawa kurierem', cost: 4900 },
+  { id: 'carry', label: 'Dostawa z wniesieniem', cost: 12900 },
+  { id: 'pickup', label: 'Odbiór osobisty', cost: 0 },
+]
+
+export const paymentOptions = [
+  { id: 'transfer', label: 'Przelew online' },
+  { id: 'receipt', label: 'Przy odbiorze' },
+]
+
+export const contactFields = [
+  { id: 'firstName', label: 'Imię', error: 'Wpisz imię, np. Anna.' },
+  { id: 'lastName', label: 'Nazwisko', error: 'Wpisz nazwisko, np. Testowa.' },
+  { id: 'email', label: 'Adres e-mail', type: 'email', error: 'Wpisz poprawny adres, np. anna@example.com.' },
+  { id: 'phone', label: 'Telefon', type: 'tel', error: 'Wpisz 9 cyfr, opcjonalnie z prefiksem +48.' },
+]
+
+export const addressFields = [
+  { id: 'street', label: 'Ulica i numer domu', error: 'Podaj ulicę i numer domu, np. Testowa 12.' },
+  { id: 'postal', label: 'Kod pocztowy', error: 'Wpisz kod w formacie 00-000.' },
+  { id: 'city', label: 'Miasto', error: 'Wpisz nazwę miejscowości.' },
+]

@@ -7,11 +7,12 @@ export default function ProductList({ products, related = false, inFavorites = f
   if (!products.length) return <p className="empty">{content.empty}</p>
 
   return (
-    <ul>
-      {products.map(product => (
+    <ul className="product-list">
+      {products.map((product, index) => (
         <li className="product-card" key={product.id}>
           <Link to={'/produkt/' + product.id} state={{ fromList: !related }}>
-            <img className={product.imageFormat} src={product.image} alt={product.alt} />
+            <img className={product.imageFormat} src={product.image} alt={product.alt}
+              loading={related || index >= 3 ? 'lazy' : 'eager'} />
             <div className="details">
               <h3>{product.name}</h3>
               <span>{price(product)}</span>

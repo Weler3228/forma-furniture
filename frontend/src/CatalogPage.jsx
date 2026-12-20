@@ -4,6 +4,7 @@ import { categories, parseWidth, selectProducts, slug } from './catalog'
 import { NotFound } from './App'
 import ProductList from './ProductList'
 import WidthFilter from './WidthFilter'
+import PageMeta from './PageMeta'
 import Icon from './Icon'
 
 export default function CatalogPage() {
@@ -25,6 +26,7 @@ export default function CatalogPage() {
 
   return (
     <>
+      <PageMeta title={category || content.all} description={(category || content.all) + '. ' + content.intro} />
       <div className="catalog-head">
         <h1>{category || content.all}</h1>
         <WidthFilter key={params.toString()} category={categoryId} />

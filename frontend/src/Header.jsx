@@ -1,11 +1,12 @@
-﻿import { useState } from 'react'
-import { Link, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
+﻿import { useRef, useState } from 'react'
+import { Link, NavLink, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
 import { content } from './content'
 import { categories, catalogUrl, slug } from './catalog'
 import Icon from './Icon'
 import { useShop } from './useShop'
 
 export default function Header() {
+  const menuButton = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const { cart, favorites } = useShop()
   const count = cart.reduce((sum, item) => sum + item.quantity, 0)
@@ -25,7 +26,12 @@ export default function Header() {
   }
 
   return (
-    <header>
+    <header onKeyDown={event => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false)
+        menuButton.current.focus()
+      }
+    }}>
       <p className="demo">{content.demo}</p>
       <div className="masthead">
         <Link to="/" onClick={() => setMenuOpen(false)}><strong>{content.brand}</strong></Link>
@@ -36,17 +42,17 @@ export default function Header() {
         </form>
         <div className="shop-links">
           <Link to="/katalog" onClick={() => setMenuOpen(false)}>{content.collection}<Icon /></Link>
-          <Link to="/ulubione" aria-label={content.favorites + ' · ' + favorites.length}
+          <NavLink to="/ulubione" aria-label={content.favorites + ' · ' + favorites.length}
             title={content.favorites} onClick={() => setMenuOpen(false)}>
             <Icon name="heart" />{favorites.length}
-          </Link>
-          <Link to="/koszyk" aria-label={content.cart + ' · ' + count}
+          </NavLink>
+          <NavLink to="/koszyk" aria-label={content.cart + ' · ' + count}
             title={content.cart} onClick={() => setMenuOpen(false)}>
             <Icon name="bag" />{count}
-          </Link>
+          </NavLink>
         </div>
       </div>
-      <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="categories"
+      <button ref={menuButton} className="menu-toggle" aria-expanded={menuOpen} aria-controls="categories"
         onClick={() => setMenuOpen(!menuOpen)}>
         {content.categories}<Icon name={menuOpen ? 'close' : 'menu'} />
       </button>

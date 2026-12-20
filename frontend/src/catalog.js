@@ -2,6 +2,18 @@
 
 export const categories = [...new Set(products.map(product => product.category))]
 
+export function findProduct(id) {
+  return products.find(product => product.id === id)
+}
+
+export function relatedProducts(product) {
+  const category = product.category === 'Fotele' ? 'Sofy' : product.category
+  return products
+    .filter(item => item.id !== product.id && item.category === category)
+    .sort((a, b) => Math.abs(a.width - product.width) - Math.abs(b.width - product.width))
+    .slice(0, 3)
+}
+
 export function slug(name) {
   return name.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/\p{M}/gu, '')
 }

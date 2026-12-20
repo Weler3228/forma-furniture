@@ -5,19 +5,25 @@ import './index.css'
 import App, { Home, NotFound } from './App'
 import Catalog from './CatalogPage'
 import ProductPage from './ProductPage'
+import ShopProvider from './ShopContext'
+import { CartPage, FavoritesPage } from './ShopPages'
 
 const router = createBrowserRouter([{
   path: '/',
-  element: <App />,
+  element: <ShopProvider><App /></ShopProvider>,
   children: [
     { index: true, element: <Home /> },
     { path: 'katalog', element: <Catalog /> },
     { path: 'kategoria/:slug', element: <Catalog /> },
     { path: 'produkt/:slug', element: <ProductPage /> },
+    { path: 'koszyk', element: <CartPage /> },
+    { path: 'ulubione', element: <FavoritesPage /> },
     { path: '*', element: <NotFound /> },
   ],
 }])
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode><RouterProvider router={router} /></StrictMode>,
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
 )

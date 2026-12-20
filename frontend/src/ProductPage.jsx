@@ -6,13 +6,19 @@ import { dimensions, price, slug } from './catalog'
 import { NotFound } from './App'
 import ProductList from './ProductList'
 import Icon from './Icon'
+import { useShop } from './useShop'
+import { FavoriteButton, Quantity } from './ShopControls'
 
 export default function ProductPage() {
   const { slug: id } = useParams()
   const { state } = useLocation()
   const navigate = useNavigate()
   const product = products.find(item => item.id === id)
-  const [finish, setFinish] = useState(product?.finishes[0])
+  const { addToCart } = useShop()
+  const [quantity, setQuantity] = useState(1)
+  const [finish, setFinish] = useState(
+    product?.finishes.includes(state?.finish) ? state.finish : product?.finishes[0],
+  )
   if (!product) return <NotFound />
 
   const similar = products.filter(item => item.id !== id && item.category === product.category)
@@ -51,6 +57,13 @@ export default function ProductPage() {
               </label>
             ))}
           </fieldset>
+          <div className="purchase">
+            <Quantity value={quantity} onChange={setQuantity} label={product.name} />
+            <button className="action" onClick={() => addToCart(product, finish, quantity)}>
+              <Icon name="bag" />{content.add}
+            </button>
+            <FavoriteButton product={product} />
+          </div>
         </div>
       </article>
       <h2 className="summary">{content.related}</h2>

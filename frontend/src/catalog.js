@@ -37,8 +37,12 @@ export function selectProducts(query, category, maxWidth, order) {
 
 const currency = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })
 
+export function formatMoney(grosz) {
+  return currency.format(grosz / 100)
+}
+
 export function price(product) {
-  return currency.format(product.priceGrosz / 100)
+  return formatMoney(product.priceGrosz)
 }
 
 export function dimensions(product) {

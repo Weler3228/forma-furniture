@@ -1,57 +1,49 @@
-﻿import { useRef, useState } from 'react'
+﻿import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { content } from './content'
 import { products } from './data/products'
+import Header from './Header'
 import WidthFilter from './WidthFilter'
 import ProductList from './ProductList'
+import Icon from './Icon'
 import './App.css'
 
-function filterByWidth(items, maxWidth) {
-  if (maxWidth === null) return items
-  return items.filter(product => product.width <= maxWidth)
-}
-
 export default function App() {
-  const [maxWidth, setMaxWidth] = useState(null)
-  const collection = useRef(null)
-  const matches = filterByWidth(products, maxWidth)
-
-  function applyWidth(width) {
-    setMaxWidth(width)
-    collection.current.focus({ preventScroll: true })
-    collection.current.scrollIntoView()
-  }
-
+  const { pathname } = useLocation()
   return (
     <>
-      <header>
-        <strong>{content.brand}</strong>
-        <a href="#kolekcja">{content.collection} <span aria-hidden="true">↓</span></a>
-      </header>
-      <main>
-        <section className="hero">
-          <div>
-            <h1>{content.title}</h1>
-            <p>{content.intro}</p>
-            <WidthFilter onApply={applyWidth} />
-          </div>
-          <img src="/images/room.jpg" alt={content.roomAlt} />
-        </section>
-
-        <section id="kolekcja" ref={collection} tabIndex={-1} aria-labelledby="heading">
-          <div className="summary">
-            <h2 id="heading">{content.collection}</h2>
-            <p role="status" aria-atomic="true">
-              {maxWidth !== null && <span>{content.limit} {maxWidth.toLocaleString('pl-PL', { maximumSignificantDigits: 17 })} cm · </span>}
-              {content.results} {matches.length}
-            </p>
-            {maxWidth !== null && (
-              <button type="reset" form="width-filter">{content.clear}</button>
-            )}
-          </div>
-          <ProductList products={matches} />
-        </section>
-      </main>
+      <Header />
+      <main key={pathname}><Outlet /></main>
       <footer>{content.note}</footer>
+      <ScrollRestoration />
     </>
+  )
+}
+
+export function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div>
+          <h1>{content.title}</h1>
+          <p>{content.intro}</p>
+          <WidthFilter />
+        </div>
+        <img src="/images/room.jpg" alt={content.roomAlt} />
+      </section>
+      <section>
+        <h2 className="summary">{content.featured}</h2>
+        <ProductList products={products.slice(0, 6)} />
+        <Link className="action more" to="/katalog">{content.more}<Icon /></Link>
+      </section>
+    </>
+  )
+}
+
+export function NotFound() {
+  return (
+    <section className="empty">
+      <h1>{content.missing}</h1>
+      <Link className="action" to="/katalog">{content.more}<Icon /></Link>
+    </section>
   )
 }

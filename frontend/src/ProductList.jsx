@@ -1,24 +1,23 @@
-﻿import { content } from './content'
+﻿import { Link } from 'react-router-dom'
+import { content } from './content'
+import { dimensions, price } from './catalog'
 
-const currency = new Intl.NumberFormat('pl-PL', {
-  style: 'currency',
-  currency: 'PLN',
-})
-
-export default function ProductList({ products }) {
+export default function ProductList({ products, related = false }) {
   if (!products.length) return <p className="empty">{content.empty}</p>
 
   return (
     <ul>
       {products.map(product => (
         <li key={product.id}>
-          <img className={product.imageFormat} src={product.image} alt={product.alt} />
-          <div className="details">
-            <h3>{product.name}</h3>
-            <span>{currency.format(product.priceGrosz / 100)}</span>
-          </div>
-          <p>{content.dimensions}</p>
-          <p>{product.width} × {product.depth} × {product.height} cm</p>
+          <Link to={'/produkt/' + product.id} state={{ fromList: !related }}>
+            <img className={product.imageFormat} src={product.image} alt={product.alt} />
+            <div className="details">
+              <h3>{product.name}</h3>
+              <span>{price(product)}</span>
+            </div>
+            <p>{content.dimensions}</p>
+            <p>{dimensions(product)}</p>
+          </Link>
         </li>
       ))}
     </ul>

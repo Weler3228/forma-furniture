@@ -1,0 +1,18 @@
+# Build context: backend/
+**
+!Forma.Api/
+Forma.Api/**
+!Forma.Api/Program.cs
+!Forma.Api/Controllers/*.cs
+!Forma.Api/Data/*.cs
+!Forma.Api/DTOs/*.cs
+!Forma.Api/Migrations/*.cs
+!Forma.Api/Models/*.cs
+!Forma.Api/Services/*.cs
+!Forma.Api/Forma.Api.csproj
+!Forma.Api/appsettings.json
+!Forma.Api/Data/seed.json
+**/bin/
+**/obj/
+**/.env*
+**/*.user

@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { content } from './content'
 import { dimensions, price } from './catalog'
 import { FavoriteButton, MoveToCart } from './ShopControls'
@@ -10,7 +10,7 @@ export default function ProductList({ products, related = false, inFavorites = f
     <ul className="product-list">
       {products.map((product, index) => (
         <li className="product-card" key={product.id}>
-          <Link to={'/produkt/' + product.id} state={{ fromList: !related }}>
+          <Link to={'/produkt/' + product.slug} state={{ fromList: !related }}>
             <img className={product.imageFormat} src={product.image} alt={product.alt}
               loading={related || index >= 3 ? 'lazy' : 'eager'} />
             <div className="details">

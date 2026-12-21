@@ -1,11 +1,12 @@
-﻿import { useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { Link, NavLink, useRouteLoaderData, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
 import { content } from './content'
 import { categories, catalogUrl, slug } from './catalog'
 import Icon from './Icon'
 import { useShop } from './useShop'
 
 export default function Header() {
+  const user = useRouteLoaderData('store')
   const menuButton = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const { cart, favorites } = useShop()
@@ -32,11 +33,16 @@ export default function Header() {
         menuButton.current.focus()
       }
     }}>
-      <p className="demo">{content.demo}</p>
+      <div className="demo account-bar">
+        {content.demo}
+        <Link to={user.email ? '/konto' : '/logowanie'} onClick={() => setMenuOpen(false)}>
+          {user.email ? 'Moje konto' : 'Zaloguj się'}
+        </Link>
+      </div>
       <div className="masthead">
         <Link to="/" onClick={() => setMenuOpen(false)}><strong>{content.brand}</strong></Link>
         <form role="search" onSubmit={handleSearch}>
-          <input key={location.key} name="q" type="search" aria-label={content.search}
+          <input key={location.key} name="q" type="search" maxLength={120} aria-label={content.search}
             placeholder={content.search} defaultValue={params.get('q') || ''} />
           <button type="submit"><Icon name="search" />{content.find}</button>
         </form>

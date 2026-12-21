@@ -1,4 +1,4 @@
-﻿export const content = {
+export const content = {
   brand: 'FORMA',
   missingHint: 'Sprawdź adres lub wróć do kolekcji. Możesz też wyszukać mebel po nazwie.',
   skip: 'Przejdź do treści',
@@ -13,7 +13,7 @@
   checkoutLink: 'Przejdź do zamówienia',
   checkout: 'Zamówienie',
   test: 'Tryb demonstracyjny',
-  warning: 'Użyj fikcyjnych danych. Formularz działa tylko w tej karcie. Nie zapisujemy ani nie wysyłamy danych osobowych. Nie pobierzemy płatności.',
+  warning: 'Użyj fikcyjnych danych. Zapisujemy zamówienie testowe bez danych kontaktowych i adresu z formularza. Nie pobierzemy płatności.',
   buyer: 'Dane kontaktowe',
   address: 'Adres dostawy',
   required: 'Wypełnij wszystkie widoczne pola.',
@@ -25,7 +25,7 @@
   edit: 'Edytuj koszyk',
   submitOrder: 'Potwierdź zamówienie testowe',
   confirmed: 'Zamówienie testowe gotowe',
-  confirmation: 'To koniec symulacji. Zamówienie nie trafiło do sprzedawcy. Nie będzie płatności ani dostawy.',
+  confirmation: 'To koniec symulacji. Zapisano zamówienie demonstracyjne. Nie będzie płatności ani dostawy.',
   orderNo: 'Numer testowy',
   noOrder: 'Brak zamówienia testowego',
   noOrderHint: 'Aby zobaczyć podsumowanie, dodaj meble do koszyka i wypełnij formularz testowy.',
@@ -84,11 +84,6 @@
   note: 'Oferta, ceny i warunki dostawy są przykładowe.',
 }
 
-export const deliveryOptions = [
-  { id: 'courier', label: 'Dostawa kurierem', cost: 4900 },
-  { id: 'carry', label: 'Dostawa z wniesieniem', cost: 12900 },
-  { id: 'pickup', label: 'Odbiór osobisty', cost: 0 },
-]
 
 export const paymentOptions = [
   { id: 'transfer', label: 'Przelew online' },

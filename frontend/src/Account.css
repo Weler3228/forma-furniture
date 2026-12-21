@@ -1,0 +1,24 @@
+.account-bar, .records form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--xs);
+}
+.account-bar { padding-block: 0; }
+.account-bar a:hover { color: var(--paper); text-decoration: underline; }
+.access { max-width: 27rem; margin-inline: auto; }
+.access input, .records input, .records select {
+  display: block;
+  width: 100%;
+  margin: var(--xs) 0 var(--sm);
+}
+.access button { width: 100%; margin-top: var(--sm); }
+.access a, .records button.clear { color: var(--clay); text-decoration: underline; }
+.records { max-width: 56rem; overflow-wrap: anywhere; }
+.records h2 { margin-block: var(--md); }
+.records details { padding-block: var(--sm); border-bottom: 1px solid var(--line); }
+.records summary { cursor: pointer; min-height: 44px; }
+.records select { color: inherit; background: var(--paper); font: inherit; padding: var(--xs); min-height: 44px; }
+.records form { margin-top: var(--sm); }
+.records label { flex: 1; min-width: 9rem; }

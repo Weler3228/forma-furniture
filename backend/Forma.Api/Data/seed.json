@@ -1,0 +1,804 @@
+﻿[
+  {
+    "Id": "mio",
+    "Slug": "mio",
+    "Name": "Stolik MIO",
+    "Description": "Okrągły blat na jednej nodze zostawia miejsce na stopy przy fotelu.",
+    "CategoryId": "stoliki",
+    "Category": {
+      "Name": "Stoliki"
+    },
+    "PriceInGrosze": 34900,
+    "WidthCm": 45,
+    "DepthCm": 45,
+    "HeightCm": 48,
+    "ImageUrl": "/images/mio.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Czarny okrągły stolik z wazonem obok jasnego fotela",
+    "Position": 0,
+    "Variants": [
+      {
+        "Id": "mio-1",
+        "Name": "Czerń",
+        "Color": "Czerń",
+        "Material": "Stal malowana proszkowo",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "mio-2",
+        "Name": "Piaskowy beż",
+        "Color": "Piaskowy beż",
+        "Material": "Stal malowana proszkowo",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "nela",
+    "Slug": "nela",
+    "Name": "Szafka NELA",
+    "Description": "Do szuflady schowasz drobiazgi, a na otwartej półce odłożysz książkę.",
+    "CategoryId": "szafki",
+    "Category": {
+      "Name": "Szafki"
+    },
+    "PriceInGrosze": 69900,
+    "WidthCm": 60,
+    "DepthCm": 38,
+    "HeightCm": 56,
+    "ImageUrl": "/images/nela.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Biała szafka nocna z otwartą półką i szufladą z drewnianym frontem",
+    "Position": 1,
+    "Variants": [
+      {
+        "Id": "nela-1",
+        "Name": "Biel i dąb",
+        "Color": "Biel i dąb",
+        "Material": "Fornir dębowy, lakierowana płyta MDF",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "nela-2",
+        "Name": "Grafit i dąb",
+        "Color": "Grafit i dąb",
+        "Material": "Fornir dębowy, lakierowana płyta MDF",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "pion",
+    "Slug": "pion",
+    "Name": "Regał PION",
+    "Description": "Otwarte przegrody różnej wielkości porządkują książki i pozwalają wyeksponować ceramikę.",
+    "CategoryId": "regaly",
+    "Category": {
+      "Name": "Regały"
+    },
+    "PriceInGrosze": 119900,
+    "WidthCm": 80,
+    "DepthCm": 32,
+    "HeightCm": 180,
+    "ImageUrl": "/images/pion.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Wysoki regał z jasnego drewna z asymetrycznie rozmieszczonymi półkami",
+    "Position": 2,
+    "Variants": [
+      {
+        "Id": "pion-1",
+        "Name": "Jasny jesion",
+        "Color": "Jasny jesion",
+        "Material": "Płyta meblowa, fornir jesionowy",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "pion-2",
+        "Name": "Jesion barwiony",
+        "Color": "Jesion barwiony",
+        "Material": "Płyta meblowa, fornir jesionowy",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "lin",
+    "Slug": "lin",
+    "Name": "Biurko LIN",
+    "Description": "Blat na dwóch kozłach mieści laptop i lampkę. Pod blatem pozostaje wolna przestrzeń na krzesło.",
+    "CategoryId": "biurka",
+    "Category": {
+      "Name": "Biurka"
+    },
+    "PriceInGrosze": 99900,
+    "WidthCm": 100,
+    "DepthCm": 55,
+    "HeightCm": 75,
+    "ImageUrl": "/images/lin.jpg",
+    "ImageFormat": "adaptive",
+    "Alt": "Drewniane biurko na kozłach z białą lampką i krzesłem",
+    "Position": 3,
+    "Variants": [
+      {
+        "Id": "lin-1",
+        "Name": "Buk naturalny",
+        "Color": "Buk naturalny",
+        "Material": "Drewno bukowe, sklejka brzozowa",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "lin-2",
+        "Name": "Buk miodowy",
+        "Color": "Buk miodowy",
+        "Material": "Drewno bukowe, sklejka brzozowa",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "rytm",
+    "Slug": "rytm",
+    "Name": "Komoda RYTM",
+    "Description": "Trzy szuflady po lewej stronie ułatwiają segregowanie drobiazgów. Za drzwiczkami jest miejsce na większe przedmioty.",
+    "CategoryId": "komody",
+    "Category": {
+      "Name": "Komody"
+    },
+    "PriceInGrosze": 159900,
+    "WidthCm": 120,
+    "DepthCm": 42,
+    "HeightCm": 65,
+    "ImageUrl": "/images/rytm.jpg",
+    "Alt": "Niska drewniana komoda z trzema szufladami po lewej stronie",
+    "Position": 4,
+    "Variants": [
+      {
+        "Id": "rytm-1",
+        "Name": "Orzech",
+        "Color": "Orzech",
+        "Material": "Fornir orzechowy, drewno bukowe",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "rytm-2",
+        "Name": "Ciemny orzech",
+        "Color": "Ciemny orzech",
+        "Material": "Fornir orzechowy, drewno bukowe",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "lato",
+    "Slug": "lato",
+    "Name": "Sofa LATO",
+    "Description": "Dwie poduszki oparcia i miękkie wałki po bokach tworzą wygodne miejsce do czytania.",
+    "CategoryId": "sofy",
+    "Category": {
+      "Name": "Sofy"
+    },
+    "PriceInGrosze": 279900,
+    "WidthCm": 180,
+    "DepthCm": 88,
+    "HeightCm": 82,
+    "ImageUrl": "/images/lato.jpg",
+    "Alt": "Ciemnozielona sofa na drewnianych nóżkach z dwiema poduszkami w kształcie wałków",
+    "Position": 5,
+    "Variants": [
+      {
+        "Id": "lato-1",
+        "Name": "Butelkowa zieleń",
+        "Color": "Butelkowa zieleń",
+        "Material": "Welur, pianka tapicerska, drewno bukowe",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "lato-2",
+        "Name": "Terakota",
+        "Color": "Terakota",
+        "Material": "Welur, pianka tapicerska, drewno bukowe",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "luna",
+    "Slug": "luna",
+    "Name": "Szafka LUNA",
+    "Description": "Lekka szafka na wygiętych nóżkach sprawdzi się również jako stolik przy kanapie.",
+    "CategoryId": "szafki",
+    "Category": {
+      "Name": "Szafki"
+    },
+    "PriceInGrosze": 44900,
+    "WidthCm": 42,
+    "DepthCm": 36,
+    "HeightCm": 61,
+    "ImageUrl": "/images/luna.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Biała szafka z szufladą na wygiętych nóżkach",
+    "Position": 6,
+    "Variants": [
+      {
+        "Id": "luna-1",
+        "Name": "Biel",
+        "Color": "Biel",
+        "Material": "Drewno bukowe, lakierowana płyta MDF",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "luna-2",
+        "Name": "Szałwia",
+        "Color": "Szałwia",
+        "Material": "Drewno bukowe, lakierowana płyta MDF",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "sena",
+    "Slug": "sena",
+    "Name": "Szafka SENA",
+    "Description": "Dwie szuflady pozwalają oddzielić książki od drobnych akcesoriów przy łóżku.",
+    "CategoryId": "szafki",
+    "Category": {
+      "Name": "Szafki"
+    },
+    "PriceInGrosze": 59900,
+    "WidthCm": 48,
+    "DepthCm": 40,
+    "HeightCm": 58,
+    "ImageUrl": "/images/sena.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Jasna szafka z dwiema szufladami przy łóżku",
+    "Position": 7,
+    "Variants": [
+      {
+        "Id": "sena-1",
+        "Name": "Biel",
+        "Color": "Biel",
+        "Material": "Płyta MDF, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "sena-2",
+        "Name": "Jasny szary",
+        "Color": "Jasny szary",
+        "Material": "Płyta MDF, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "kora",
+    "Slug": "kora",
+    "Name": "Szafka KORA",
+    "Description": "Cztery zamknięte schowki pomagają uporządkować rzeczy w przedpokoju.",
+    "CategoryId": "szafki",
+    "Category": {
+      "Name": "Szafki"
+    },
+    "PriceInGrosze": 89900,
+    "WidthCm": 78,
+    "DepthCm": 40,
+    "HeightCm": 95,
+    "ImageUrl": "/images/kora.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Biała szafka na wysokich nóżkach z wazonem",
+    "Position": 8,
+    "Variants": [
+      {
+        "Id": "kora-1",
+        "Name": "Biel",
+        "Color": "Biel",
+        "Material": "Płyta meblowa, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "kora-2",
+        "Name": "Grafit",
+        "Color": "Grafit",
+        "Material": "Płyta meblowa, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "brzoza",
+    "Slug": "brzoza",
+    "Name": "Komoda BRZOZA",
+    "Description": "Połączenie zamkniętych szafek z otwartymi półkami daje miejsce na naczynia i książki.",
+    "CategoryId": "komody",
+    "Category": {
+      "Name": "Komody"
+    },
+    "PriceInGrosze": 147900,
+    "WidthCm": 140,
+    "DepthCm": 42,
+    "HeightCm": 79,
+    "ImageUrl": "/images/brzoza.jpg",
+    "Alt": "Jasna komoda z otwartymi półkami",
+    "Position": 9,
+    "Variants": [
+      {
+        "Id": "brzoza-1",
+        "Name": "Brzoza naturalna",
+        "Color": "Brzoza naturalna",
+        "Material": "Sklejka brzozowa, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "brzoza-2",
+        "Name": "Brzoza bielona",
+        "Color": "Brzoza bielona",
+        "Material": "Sklejka brzozowa, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "osa",
+    "Slug": "osa",
+    "Name": "Komoda OSA",
+    "Description": "Smukłe nóżki unoszą szeroki korpus nad podłogą. Na blacie jest miejsce na lampę i grafikę.",
+    "CategoryId": "komody",
+    "Category": {
+      "Name": "Komody"
+    },
+    "PriceInGrosze": 182900,
+    "WidthCm": 150,
+    "DepthCm": 45,
+    "HeightCm": 72,
+    "ImageUrl": "/images/osa.jpg",
+    "Alt": "Drewniana komoda na smukłych nóżkach przy lampie",
+    "Position": 10,
+    "Variants": [
+      {
+        "Id": "osa-1",
+        "Name": "Dąb miodowy",
+        "Color": "Dąb miodowy",
+        "Material": "Fornir dębowy, lite drewno",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "osa-2",
+        "Name": "Dąb wędzony",
+        "Color": "Dąb wędzony",
+        "Material": "Fornir dębowy, lite drewno",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "zora",
+    "Slug": "zora",
+    "Name": "Szafka ZORA",
+    "Description": "Głębokie szuflady i szeroki blat przydadzą się przy wysokim łóżku.",
+    "CategoryId": "szafki",
+    "Category": {
+      "Name": "Szafki"
+    },
+    "PriceInGrosze": 71900,
+    "WidthCm": 64,
+    "DepthCm": 43,
+    "HeightCm": 59,
+    "ImageUrl": "/images/zora.jpg",
+    "Alt": "Ciemna szafka nocna z szufladami",
+    "Position": 11,
+    "Variants": [
+      {
+        "Id": "zora-1",
+        "Name": "Orzech",
+        "Color": "Orzech",
+        "Material": "Fornir orzechowy, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "zora-2",
+        "Name": "Orzech ciemny",
+        "Color": "Orzech ciemny",
+        "Material": "Fornir orzechowy, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "tola",
+    "Slug": "tola",
+    "Name": "Stolik TOLA",
+    "Description": "Wąski blat mieści lampkę i budzik, a otwarta podstawa nie zasłania podłogi.",
+    "CategoryId": "stoliki",
+    "Category": {
+      "Name": "Stoliki"
+    },
+    "PriceInGrosze": 26900,
+    "WidthCm": 40,
+    "DepthCm": 40,
+    "HeightCm": 60,
+    "ImageUrl": "/images/tola.jpg",
+    "Alt": "Wąski drewniany stolik przy łóżku",
+    "Position": 12,
+    "Variants": [
+      {
+        "Id": "tola-1",
+        "Name": "Sosna miodowa",
+        "Color": "Sosna miodowa",
+        "Material": "Lite drewno sosnowe",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "tola-2",
+        "Name": "Sosna bielona",
+        "Color": "Sosna bielona",
+        "Material": "Lite drewno sosnowe",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "krem",
+    "Slug": "krem",
+    "Name": "Sofa KREM",
+    "Description": "Miękkie podłokietniki otaczają dwuosobowe siedzisko o prostym kształcie.",
+    "CategoryId": "sofy",
+    "Category": {
+      "Name": "Sofy"
+    },
+    "PriceInGrosze": 319900,
+    "WidthCm": 172,
+    "DepthCm": 90,
+    "HeightCm": 82,
+    "ImageUrl": "/images/krem.jpg",
+    "Alt": "Kremowa sofa z szerokimi podłokietnikami",
+    "Position": 13,
+    "Variants": [
+      {
+        "Id": "krem-1",
+        "Name": "Kremowy",
+        "Color": "Kremowy",
+        "Material": "Skóra, pianka tapicerska, drewno",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "krem-2",
+        "Name": "Karmelowy",
+        "Color": "Karmelowy",
+        "Material": "Skóra, pianka tapicerska, drewno",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "dom",
+    "Slug": "dom",
+    "Name": "Regał DOM",
+    "Description": "Szeroki regał na domową bibliotekę pozwala ustawić obok siebie albumy i mniejsze książki.",
+    "CategoryId": "regaly",
+    "Category": {
+      "Name": "Regały"
+    },
+    "PriceInGrosze": 279900,
+    "WidthCm": 220,
+    "DepthCm": 34,
+    "HeightCm": 215,
+    "ImageUrl": "/images/dom.jpg",
+    "Alt": "Drewniany regał na książki przy oknie",
+    "Position": 14,
+    "Variants": [
+      {
+        "Id": "dom-1",
+        "Name": "Dąb naturalny",
+        "Color": "Dąb naturalny",
+        "Material": "Płyta meblowa, fornir dębowy",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "dom-2",
+        "Name": "Dąb bielony",
+        "Color": "Dąb bielony",
+        "Material": "Płyta meblowa, fornir dębowy",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "most",
+    "Slug": "most",
+    "Name": "Stół MOST",
+    "Description": "Prostokątny blat na centralnej podstawie pozwala swobodnie rozstawić krzesła.",
+    "CategoryId": "stoly",
+    "Category": {
+      "Name": "Stoły"
+    },
+    "PriceInGrosze": 149900,
+    "WidthCm": 145,
+    "DepthCm": 78,
+    "HeightCm": 75,
+    "ImageUrl": "/images/most.jpg",
+    "Alt": "Jasny drewniany blat na metalowej podstawie",
+    "Position": 15,
+    "Variants": [
+      {
+        "Id": "most-1",
+        "Name": "Jesion",
+        "Color": "Jesion",
+        "Material": "Fornir jesionowy, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "most-2",
+        "Name": "Jesion przyciemniany",
+        "Color": "Jesion przyciemniany",
+        "Material": "Fornir jesionowy, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "ekran",
+    "Slug": "ekran",
+    "Name": "Szafka EKRAN",
+    "Description": "Niski korpus z szufladami porządkuje akcesoria do telewizora i przewody.",
+    "CategoryId": "szafki",
+    "Category": {
+      "Name": "Szafki"
+    },
+    "PriceInGrosze": 128900,
+    "WidthCm": 156,
+    "DepthCm": 42,
+    "HeightCm": 55,
+    "ImageUrl": "/images/ekran.jpg",
+    "Alt": "Biała szafka pod telewizor z drewnianą ramą",
+    "Position": 16,
+    "Variants": [
+      {
+        "Id": "ekran-1",
+        "Name": "Biel i dąb",
+        "Color": "Biel i dąb",
+        "Material": "Lakierowana płyta MDF, dąb",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "ekran-2",
+        "Name": "Szarość i dąb",
+        "Color": "Szarość i dąb",
+        "Material": "Lakierowana płyta MDF, dąb",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "fala",
+    "Slug": "fala",
+    "Name": "Komoda FALA",
+    "Description": "Kolorowe fronty otaczają niewielką wnękę na ulubioną ceramikę.",
+    "CategoryId": "komody",
+    "Category": {
+      "Name": "Komody"
+    },
+    "PriceInGrosze": 169900,
+    "WidthCm": 115,
+    "DepthCm": 41,
+    "HeightCm": 88,
+    "ImageUrl": "/images/fala.jpg",
+    "Alt": "Turkusowa komoda na cienkich nóżkach",
+    "Position": 17,
+    "Variants": [
+      {
+        "Id": "fala-1",
+        "Name": "Turkus",
+        "Color": "Turkus",
+        "Material": "Lakierowana płyta MDF, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "fala-2",
+        "Name": "Granat",
+        "Color": "Granat",
+        "Material": "Lakierowana płyta MDF, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "fors",
+    "Slug": "fors",
+    "Name": "Biurko FORS",
+    "Description": "Smukły stelaż podtrzymuje blat z miejscem na monitor i klawiaturę.",
+    "CategoryId": "biurka",
+    "Category": {
+      "Name": "Biurka"
+    },
+    "PriceInGrosze": 132900,
+    "WidthCm": 110,
+    "DepthCm": 60,
+    "HeightCm": 74,
+    "ImageUrl": "/images/fors.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Biurko na metalowym stelażu z komputerem",
+    "Position": 18,
+    "Variants": [
+      {
+        "Id": "fors-1",
+        "Name": "Jasny szary",
+        "Color": "Jasny szary",
+        "Material": "Stal chromowana, płyta meblowa",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "fors-2",
+        "Name": "Antracyt",
+        "Color": "Antracyt",
+        "Material": "Stal chromowana, płyta meblowa",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "noc",
+    "Slug": "noc",
+    "Name": "Fotel NOC",
+    "Description": "Głębokie siedzisko i proste podłokietniki tworzą kameralny kącik wypoczynkowy.",
+    "CategoryId": "fotele",
+    "Category": {
+      "Name": "Fotele"
+    },
+    "PriceInGrosze": 124900,
+    "WidthCm": 70,
+    "DepthCm": 76,
+    "HeightCm": 79,
+    "ImageUrl": "/images/noc.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Czarny fotel z prostymi podłokietnikami",
+    "Position": 19,
+    "Variants": [
+      {
+        "Id": "noc-1",
+        "Name": "Czerń",
+        "Color": "Czerń",
+        "Material": "Stal chromowana, skóra",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "noc-2",
+        "Name": "Koniak",
+        "Color": "Koniak",
+        "Material": "Stal chromowana, skóra",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "lira",
+    "Slug": "lira",
+    "Name": "Stolik LIRA",
+    "Description": "Jasny blat na drewnianych nogach sprawdzi się przy fotelu jako miejsce na kawę.",
+    "CategoryId": "stoliki",
+    "Category": {
+      "Name": "Stoliki"
+    },
+    "PriceInGrosze": 38900,
+    "WidthCm": 55,
+    "DepthCm": 55,
+    "HeightCm": 54,
+    "ImageUrl": "/images/lira.jpg",
+    "ImageFormat": "portrait",
+    "Alt": "Okrągły stolik z jasnym blatem na drewnianych nogach",
+    "Position": 20,
+    "Variants": [
+      {
+        "Id": "lira-1",
+        "Name": "Jasny marmur",
+        "Color": "Jasny marmur",
+        "Material": "Konglomerat kamienny, buk",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "lira-2",
+        "Name": "Piaskowiec",
+        "Color": "Piaskowiec",
+        "Material": "Konglomerat kamienny, buk",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "kolo",
+    "Slug": "kolo",
+    "Name": "Stół KOŁO",
+    "Description": "Okrągły blat bez narożników ułatwia przejście obok niewielkiego stołu w kuchni.",
+    "CategoryId": "stoly",
+    "Category": {
+      "Name": "Stoły"
+    },
+    "PriceInGrosze": 108900,
+    "WidthCm": 90,
+    "DepthCm": 90,
+    "HeightCm": 75,
+    "ImageUrl": "/images/kolo.jpg",
+    "Alt": "Biały stół na jednej nodze z dwoma krzesłami",
+    "Position": 21,
+    "Variants": [
+      {
+        "Id": "kolo-1",
+        "Name": "Biel",
+        "Color": "Biel",
+        "Material": "Lakierowana płyta MDF, stal",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "kolo-2",
+        "Name": "Beż",
+        "Color": "Beż",
+        "Material": "Lakierowana płyta MDF, stal",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "mgla",
+    "Slug": "mgla",
+    "Name": "Sofa MGŁA",
+    "Description": "Szerokie siedzisko i luźne poduszki oparcia pozwalają wygodnie rozsiąść się we dwoje.",
+    "CategoryId": "sofy",
+    "Category": {
+      "Name": "Sofy"
+    },
+    "PriceInGrosze": 299900,
+    "WidthCm": 199,
+    "DepthCm": 92,
+    "HeightCm": 84,
+    "ImageUrl": "/images/mgla.jpg",
+    "Alt": "Szara sofa z poduszkami przy drewnianym stoliku",
+    "Position": 22,
+    "Variants": [
+      {
+        "Id": "mgla-1",
+        "Name": "Szary",
+        "Color": "Szary",
+        "Material": "Tkanina pleciona, pianka tapicerska, buk",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "mgla-2",
+        "Name": "Lniany beż",
+        "Color": "Lniany beż",
+        "Material": "Tkanina pleciona, pianka tapicerska, buk",
+        "StockQuantity": 20
+      }
+    ]
+  },
+  {
+    "Id": "rano",
+    "Slug": "rano",
+    "Name": "Regał RANO",
+    "Description": "Niska konstrukcja z otwartymi półkami daje łatwy dostęp do książek i albumów.",
+    "CategoryId": "regaly",
+    "Category": {
+      "Name": "Regały"
+    },
+    "PriceInGrosze": 64900,
+    "WidthCm": 96,
+    "DepthCm": 32,
+    "HeightCm": 74,
+    "ImageUrl": "/images/rano.jpg",
+    "Alt": "Niski biały regał z książkami pod oknem",
+    "Position": 23,
+    "Variants": [
+      {
+        "Id": "rano-1",
+        "Name": "Biel",
+        "Color": "Biel",
+        "Material": "Laminowana płyta meblowa",
+        "StockQuantity": 20
+      },
+      {
+        "Id": "rano-2",
+        "Name": "Jasny szary",
+        "Color": "Jasny szary",
+        "Material": "Laminowana płyta meblowa",
+        "StockQuantity": 20
+      }
+    ]
+  }
+]

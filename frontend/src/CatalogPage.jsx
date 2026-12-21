@@ -1,6 +1,6 @@
-﻿import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLoaderData, useParams, useSearchParams } from 'react-router-dom'
 import { content } from './content'
-import { categories, parseWidth, selectProducts, slug } from './catalog'
+import { categories, parseWidth, slug } from './catalog'
 import { NotFound } from './App'
 import ProductList from './ProductList'
 import WidthFilter from './WidthFilter'
@@ -14,8 +14,8 @@ export default function CatalogPage() {
   const query = params.get('q')?.trim() || ''
   const order = params.get('sort') || ''
   const width = parseWidth(params.get('max') || '')
+  const matches = useLoaderData()
   if (categoryId && !category) return <NotFound />
-  const matches = selectProducts(query, category, width, order)
 
   function changeOrder(event) {
     const next = new URLSearchParams(params)

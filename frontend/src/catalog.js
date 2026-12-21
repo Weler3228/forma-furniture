@@ -1,6 +1,16 @@
-﻿import { products } from './data/products'
+import { api, listProducts } from './api'
 
-export const categories = [...new Set(products.map(product => product.category))]
+export let products = []
+export let categories = []
+export let deliveryOptions = []
+
+export async function loadStore() {
+  const [items, groups, user, options] = await Promise.all([listProducts(), api('/categories'), api('/auth/me'), api('/delivery')])
+  deliveryOptions = options
+  products = items
+  categories = groups.map(group => group.name)
+  return user
+}
 
 export function findProduct(id) {
   return products.find(product => product.id === id)
@@ -35,26 +45,39 @@ export function parseWidth(text) {
   return width
 }
 
-export function selectProducts(query, category, maxWidth, order) {
-  const phrase = query.trim().toLocaleLowerCase('pl')
-  const matches = products.filter(product =>
-    (maxWidth === null || product.width <= maxWidth) &&
-    (!category || product.category === category) &&
-    product.name.toLocaleLowerCase('pl').includes(phrase)
-  )
-  if (order === 'asc') matches.sort((a, b) => a.priceGrosz - b.priceGrosz)
-  if (order === 'desc') matches.sort((a, b) => b.priceGrosz - a.priceGrosz)
-  return matches
+export async function catalogLoader({ request, params }) {
+  const query = new URL(request.url).searchParams
+  const category = params.slug || query.get('kategoria')
+  const search = query.get('q')?.trim()
+  const width = parseWidth(query.get('max') || '')
+  const sort = query.get('sort')
+  const filters = {}
+  if (category) filters.category = category
+  if (search) filters.search = search
+  if (width > 0) filters.maxWidth = width
+  if (['asc', 'desc'].includes(sort)) filters.sort = 'price-' + sort
+  return listProducts(filters)
+}
+
+export function unitPrice(product, finish) {
+  const variant = product.variants.find(item => item.name === finish)
+  return product.priceGrosz + (variant?.additionalPriceInGrosze || 0)
 }
 
 const currency = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' })
+
+export function availableQuantity(product, finish, cart = []) {
+  const variant = product.variants.find(item => item.name === finish)
+  const row = cart.find(item => item.id === product.id && item.finish === finish)
+  return Math.max(0, Math.min(variant?.stockQuantity || 0, 1000) - (row?.quantity || 0))
+}
 
 export function formatMoney(grosz) {
   return currency.format(grosz / 100)
 }
 
-export function price(product) {
-  return formatMoney(product.priceGrosz)
+export function price(product, finish) {
+  return formatMoney(unitPrice(product, finish))
 }
 
 export function dimensions(product) {

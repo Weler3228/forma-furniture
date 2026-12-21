@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Forma.Api/Forma.Api.csproj" />
+  <Project Path="Forma.Tests/Forma.Tests.csproj" />
+</Solution>

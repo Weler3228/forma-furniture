@@ -1,6 +1,6 @@
-﻿import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { Link, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router-dom'
 import { content } from './content'
-import { products } from './data/products'
+import { products } from './catalog'
 import Header from './Header'
 import WidthFilter from './WidthFilter'
 import ProductList from './ProductList'
@@ -10,11 +10,13 @@ import PageMeta from './PageMeta'
 import './App.css'
 
 export default function App() {
+  const navigation = useNavigation()
   const { pathname } = useLocation()
   return (
     <>
       <a className="skip" href="#main">{content.skip}</a>
       <Header />
+      {navigation.state === 'loading' && <div role="status" className="notice"><p>Wczytywanie…</p></div>}
       <main id="main" tabIndex={-1} key={pathname}><Outlet /></main>
       <Footer />
       <ScrollRestoration />

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ShopContext } from './useShop'
 import { findProduct } from './catalog'
@@ -36,7 +36,7 @@ function loadShop() {
         const product = findProduct(row?.id)
         if (!product || !product.finishes.includes(row.finish)) continue
         const { id, finish, quantity } = row
-        if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000000) continue
+        if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000) continue
         if (!cart.some(item => sameVariant(item, id, finish))) {
           cart.push({ id, finish, quantity })
         }
@@ -51,6 +51,8 @@ function loadShop() {
 export default function ShopProvider({ children }) {
   const { key } = useLocation()
   const [shop, setShop] = useState(loadShop)
+  const cart = shop.cart.filter(row => findProduct(row.id)?.finishes.includes(row.finish))
+  const favorites = shop.favorites.filter(findProduct)
   const [notice, setNotice] = useState(null)
   const [storageError, setStorageError] = useState(false)
 
@@ -102,7 +104,7 @@ export default function ShopProvider({ children }) {
   }
 
   return (
-    <ShopContext.Provider value={{ ...shop, toggleFavorite, addToCart, changeQuantity, clearCart }}>
+    <ShopContext.Provider value={{ cart, favorites, toggleFavorite, addToCart, changeQuantity, clearCart }}>
       {storageError && <p className="demo" role="alert">{content.storageError}</p>}
       {children}
       <div role="status" aria-atomic="true" className="notice">

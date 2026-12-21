@@ -1,7 +1,7 @@
-﻿import { useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation, useNavigate, useLoaderData } from 'react-router-dom'
 import { content } from './content'
-import { dimensions, price, slug, findProduct, relatedProducts } from './catalog'
+import { dimensions, price, slug, availableQuantity, relatedProducts } from './catalog'
 import { NotFound } from './App'
 import ProductList from './ProductList'
 import PageMeta from './PageMeta'
@@ -10,16 +10,17 @@ import { useShop } from './useShop'
 import { FavoriteButton, Quantity } from './ShopControls'
 
 export default function ProductPage() {
-  const { slug: id } = useParams()
   const { state } = useLocation()
   const navigate = useNavigate()
-  const product = findProduct(id)
-  const { addToCart } = useShop()
+  const product = useLoaderData()
+  const { addToCart, cart } = useShop()
   const [quantity, setQuantity] = useState(1)
   const [finish, setFinish] = useState(
     product?.finishes.includes(state?.finish) ? state.finish : product?.finishes[0],
   )
   if (!product) return <NotFound />
+  const available = availableQuantity(product, finish, cart)
+  const variant = product.variants.find(v => v.name === finish)
 
   return (
     <>
@@ -37,11 +38,11 @@ export default function ProductPage() {
         <img className={product.imageFormat} src={product.image} alt={product.alt} />
         <div>
           <h1>{product.name}</h1>
-          <p className="price">{price(product)}</p>
+          <p className="price">{price(product, finish)}</p>
           <p>{product.description}</p>
           <dl>
             <dt>{content.materials}</dt>
-            <dd>{product.materials}</dd>
+            <dd>{variant.material}</dd>
             <dt>{content.dimensions}</dt>
             <dd>{dimensions(product)}</dd>
           </dl>
@@ -56,9 +57,10 @@ export default function ProductPage() {
             ))}
           </fieldset>
           <p className="offer-note">{content.offerNote}</p>
+          {quantity > available && <p role="alert">Możesz jeszcze dodać: {available} szt.</p>}
           <div className="purchase">
-            <Quantity value={quantity} onChange={setQuantity} label={product.name} />
-            <button className="action" onClick={() => addToCart(product, finish, quantity)}>
+            <Quantity max={available} value={quantity} onChange={setQuantity} label={product.name} />
+            <button className="action" disabled={quantity > available} onClick={() => addToCart(product, finish, quantity)}>
               <Icon name="bag" />{content.add}
             </button>
             <FavoriteButton product={product} />

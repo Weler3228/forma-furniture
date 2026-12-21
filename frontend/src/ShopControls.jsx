@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
+import { availableQuantity } from './catalog'
 import { useShop } from './useShop'
 import { content } from './content'
 import Icon from './Icon'
@@ -35,14 +36,14 @@ export function FavoriteButton({ product, inFavorites }) {
   )
 }
 
-export function Quantity({ value, onChange, label }) {
+export function Quantity({ value, onChange, label, max = 1000 }) {
   return (
     <div className="quantity" role="group" aria-label={content.quantity + ' · ' + label}>
       <button disabled={value <= 1} aria-label={content.less} onClick={() => onChange(value - 1)}>
         <Icon name="minus" />
       </button>
       <output>{value}</output>
-      <button aria-label={content.moreItems} onClick={() => onChange(value + 1)}>
+      <button disabled={value >= max} aria-label={content.moreItems} onClick={() => onChange(value + 1)}>
         <Icon name="plus" />
       </button>
     </div>
@@ -50,9 +51,10 @@ export function Quantity({ value, onChange, label }) {
 }
 
 export function MoveToCart({ product }) {
-  const { addToCart } = useShop()
+  const { addToCart, cart } = useShop()
   const [finish, setFinish] = useState(product.finishes[0])
 
+  const available = availableQuantity(product, finish, cart)
   return (
     <div className="move">
       <label>{content.finish}
@@ -60,7 +62,8 @@ export function MoveToCart({ product }) {
           {product.finishes.map(value => <option key={value}>{value}</option>)}
         </select>
       </label>
-      <button className="action" onClick={event =>
+      {available < 1 && <p role="alert">Brak kolejnych sztuk.</p>}
+      <button className="action" disabled={available < 1} onClick={event =>
         removeCard(event.currentTarget, () => addToCart(product, finish, 1, true))}>
         <Icon name="bag" />{content.move}
       </button>

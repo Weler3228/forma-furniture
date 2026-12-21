@@ -1,9 +1,9 @@
-﻿import { findProduct } from './catalog'
+import { findProduct, unitPrice } from './catalog'
 
 export function summarizeCart(cart, deliveryCost = 0) {
   const lines = cart.map(row => {
     const product = findProduct(row.id)
-    return { row, product, subtotal: product.priceGrosz * row.quantity }
+    return { row, product, subtotal: unitPrice(product, row.finish) * row.quantity }
   })
   const goods = lines.reduce((sum, line) => sum + line.subtotal, 0)
   return { lines, goods, total: goods + deliveryCost }

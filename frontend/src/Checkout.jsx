@@ -1,16 +1,17 @@
-﻿import { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { content, contactFields, addressFields, deliveryOptions, paymentOptions } from './content'
-import { formatMoney } from './catalog'
+import { content, contactFields, addressFields, paymentOptions } from './content'
 import { summarizeCart, validField } from './order'
+import { api } from './api'
+import { deliveryOptions, findProduct, formatMoney } from './catalog'
 import { useShop } from './useShop'
 import { EmptyList } from './ShopPages'
 import PageMeta from './PageMeta'
 import Icon from './Icon'
 import './Checkout.css'
 
-function OrderSummary({ cart, delivery, editable }) {
-  const { lines, goods, total } = summarizeCart(cart, delivery.cost)
+function OrderSummary({ cart, delivery, editable, receipt }) {
+  const { lines, goods, total } = receipt || summarizeCart(cart, delivery.cost)
   return (
     <section className="order-summary">
       <h2>{content.summary}</h2>
@@ -61,6 +62,9 @@ export function Checkout() {
   const { cart, clearCart } = useShop()
   const navigate = useNavigate()
   const submitted = useRef(false)
+  const [busy, setBusy] = useState(false)
+  const [failure, setFailure] = useState('')
+  const retry = useRef(null) // Keep the same request ID on network retries.
   const [delivery, setDelivery] = useState(deliveryOptions[0])
   const [payment, setPayment] = useState(paymentOptions[0])
   const [errors, setErrors] = useState({})
@@ -72,7 +76,7 @@ export function Checkout() {
     if (errors[id]) setErrors(current => ({ ...current, [id]: false }))
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     if (submitted.current || !cart.length) return
     const form = event.currentTarget
@@ -88,16 +92,57 @@ export function Checkout() {
       return
     }
 
-    // Only the demo receipt enters browser history. The buyer's fields stay in the form.
     submitted.current = true
-    const random = crypto.getRandomValues(new Uint32Array(1))[0]
-    const number = 'DEMO-' + random.toString(16).padStart(8, '0').toUpperCase()
-    form.reset()
-    navigate('/zamowienie/potwierdzenie', {
-      replace: true,
-      state: { number, cart, delivery, payment },
-    })
-    clearCart()
+    setBusy(true)
+    setFailure('')
+    try {
+      // Only product references and delivery are sent, never the form fields.
+      const items = cart.map(row => ({
+        productId: row.id,
+        variantId: findProduct(row.id).variants.find(v => v.name === row.finish).id,
+        quantity: row.quantity,
+      }))
+      const signature = JSON.stringify([delivery.id, items])
+      if (retry.current?.signature !== signature) {
+        retry.current = { signature, id: crypto.randomUUID() }
+        try {
+          const pending = JSON.parse(sessionStorage.getItem('forma.pending'))
+          if (pending?.signature === signature && typeof pending.id === 'string') retry.current.id = pending.id
+          sessionStorage.setItem('forma.pending', JSON.stringify(retry.current))
+        } catch {
+          // Private sessions may disallow storage. In-memory retries still work.
+        }
+      }
+      const order = await api('/orders', 'POST', {
+        requestId: retry.current.id, delivery: delivery.id, items,
+      })
+      const lines = order.items.map(item => {
+        const ref = items.find(entry => entry.variantId === item.variantId)
+        const { image, alt } = findProduct(ref.productId)
+        return {
+          row: { id: ref.productId, finish: item.finish, quantity: item.quantity },
+          product: { image, alt, name: item.name },
+          subtotal: item.unitPriceInGrosze * item.quantity,
+        }
+      })
+      const receipt = { lines, total: order.totalInGrosze, goods: order.totalInGrosze - order.deliveryCost }
+      const number = 'DEMO-' + order.id.slice(0, 8).toUpperCase()
+      try {
+        sessionStorage.removeItem('forma.pending')
+      } catch {
+        // Storage is optional.
+      }
+      form.reset()
+      clearCart()
+      navigate('/zamowienie/potwierdzenie', {
+        replace: true,
+        state: { number, receipt, delivery: { ...delivery, cost: order.deliveryCost }, payment },
+      })
+    } catch (error) {
+      submitted.current = false
+      setBusy(false)
+      setFailure(error.status ? error.message : 'Nie udało się potwierdzić zamówienia. Spróbuj ponownie.')
+    }
   }
 
   return (
@@ -135,7 +180,8 @@ export function Checkout() {
         </div>
         <div className="review">
           <OrderSummary cart={cart} delivery={delivery} editable />
-          <button type="submit">{content.submitOrder}<Icon /></button>
+          {failure && <p role="alert">{failure}</p>}
+          <button type="submit" disabled={busy}>{busy ? 'Zapisywanie…' : content.submitOrder}<Icon /></button>
         </div>
       </form>
     </section>
@@ -144,7 +190,7 @@ export function Checkout() {
 
 export function Confirmation() {
   const { state } = useLocation()
-  if (!state?.number || !state.cart?.length) {
+  if (!state?.number || !state.receipt?.lines?.length) {
     return <EmptyList title={content.noOrder} hint={content.noOrderHint} />
   }
 
@@ -159,7 +205,7 @@ export function Confirmation() {
           <dt>{content.payment}</dt><dd>{state.payment.label}</dd>
         </dl>
       </div>
-      <OrderSummary cart={state.cart} delivery={state.delivery} />
+      <OrderSummary receipt={state.receipt} delivery={state.delivery} />
       <Link className="action" to="/katalog">{content.returnCatalog}<Icon /></Link>
     </section>
   )

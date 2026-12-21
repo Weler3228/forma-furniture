@@ -1,5 +1,5 @@
-﻿import { content, deliveryOptions } from './content'
-import { formatMoney } from './catalog'
+import { content } from './content'
+import { formatMoney, deliveryOptions } from './catalog'
 
 export default function Footer() {
   return (

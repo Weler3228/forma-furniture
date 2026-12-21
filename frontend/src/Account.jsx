@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useRevalidator, useRouteLoaderData } from 'react-router-dom'
 import { api } from './api'
+import { content } from './content'
 import { formatMoney } from './catalog'
 import PageMeta from './PageMeta'
 import './Account.css'
@@ -27,6 +28,7 @@ export function Access({ register = false }) {
   async function submit(event) {
     event.preventDefault()
     const { email, password } = event.currentTarget.elements
+    setMessage('')
     setBusy(true)
     try {
       const result = await api(register ? '/auth/register' : '/auth/login', 'POST',
@@ -55,7 +57,7 @@ export function Access({ register = false }) {
           autoComplete={register ? 'new-password' : 'current-password'} /></label>
         {register && <p>Minimum 12 znaków, mała i wielka litera, cyfra i znak specjalny.</p>}
         <p role="status">{message}</p>
-        <button type="submit" disabled={busy}>{title}</button>
+        <button type="submit" disabled={busy}>{busy ? (register ? 'Tworzenie konta…' : 'Logowanie…') : title}</button>
       </form>
       {register ? <Link to="/logowanie">Zaloguj się</Link> : <Link to="/rejestracja">Załóż konto</Link>}
     </section>
@@ -97,7 +99,10 @@ function Records({ admin = false }) {
   return (
     <>
       {message && <p role="status">{message}</p>}
-      {!data && (message ? <button onClick={() => setVersion(version + 1)}>Spróbuj ponownie</button> : <p>Wczytywanie…</p>)}
+      {!data && (message ? <button className="action" onClick={() => {
+        setMessage('')
+        setVersion(version + 1)
+      }}>{content.retry}</button> : <p role="status">Wczytywanie…</p>)}
       {data && !data.orders.length && <p>Brak zamówień.</p>}
       {data?.orders.map(order => (
         <details key={order.id}>

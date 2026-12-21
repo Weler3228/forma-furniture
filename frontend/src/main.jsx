@@ -1,11 +1,12 @@
 import { StrictMode } from 'react'
+import { preload } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
 import { Account, Access, Admin, AccountGate } from './Account'
 import { loadStore, catalogLoader } from './catalog'
 import { productLoader } from './api'
-import LoadError from './LoadError'
+import LoadError, { StoreLoading } from './LoadError'
 import App, { Home, NotFound } from './App'
 import Catalog from './CatalogPage'
 import ProductPage from './ProductPage'
@@ -13,11 +14,15 @@ import ShopProvider from './ShopContext'
 import { CartPage, FavoritesPage } from './ShopPages'
 import { Checkout, Confirmation } from './Checkout'
 
+if (location.pathname === '/') {
+  preload('/images/room.jpg', { as: 'image', fetchPriority: 'high' })
+}
+
 const router = createBrowserRouter([{
   path: '/',
   id: 'store',
   loader: loadStore,
-  hydrateFallbackElement: <main className="shop-page" role="status">Wczytywanie sklepu…</main>,
+  hydrateFallbackElement: <StoreLoading />,
   errorElement: <LoadError />,
   element: <ShopProvider><App /></ShopProvider>,
   children: [

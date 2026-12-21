@@ -5,7 +5,8 @@
   flex-wrap: wrap;
   gap: var(--xs);
 }
-.account-bar { padding-block: 0; }
+.demo.account-bar { padding-block: 0; }
+.account-bar a:focus-visible { outline-color: var(--paper); outline-offset: -2px; }
 .account-bar a:hover { color: var(--paper); text-decoration: underline; }
 .access { max-width: 27rem; margin-inline: auto; }
 .access input, .records input, .records select {

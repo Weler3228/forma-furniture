@@ -8,14 +8,18 @@ export async function api(path, method = 'GET', body) {
     headers['Content-Type'] = 'application/json'
   }
   let response
+  let data
   try {
     response = await fetch(base + path, {
+      signal: AbortSignal.timeout(120_000),
       method, headers, credentials: 'include', body: JSON.stringify(body),
     })
-  } catch {
-    throw new Error('Nie udało się połączyć ze sklepem.')
+    if (response.status === 204) return null
+    data = await response.json()
+  } catch (error) {
+    if (error.name === 'TimeoutError') throw new Error('Serwer nie odpowiada. Spróbuj ponownie.')
+    if (!response || response.ok) throw new Error('Nie udało się połączyć ze sklepem.')
   }
-  const data = await response.json().catch(() => null)
   if (!response.ok) {
     const error = new Error(data?.message || 'Nie udało się wykonać operacji.')
     error.status = response.status
